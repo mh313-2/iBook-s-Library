@@ -1,0 +1,115 @@
+{
+  "format": "com.foliostudio.ibook.document",
+  "version": 1,
+  "book": {
+    "id": "control",
+    "title": "Control Systems",
+    "chapters": [
+      {
+        "id": "control-c0",
+        "title": "Modeling",
+        "lessons": [
+          {
+            "id": "control-c0-l0",
+            "title": "Transfer functions",
+            "html": "<h1>Transfer functions</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c0-l1",
+            "title": "State space",
+            "html": "<h1>State space</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c0-l2",
+            "title": "Block diagrams",
+            "html": "<h1>Block diagrams</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "control-c1",
+        "title": "Stability",
+        "lessons": [
+          {
+            "id": "control-c1-l0",
+            "title": "Routh criterion",
+            "html": "<h1>Routh criterion</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c1-l1",
+            "title": "Root locus",
+            "html": "<h1>Root locus</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c1-l2",
+            "title": "Bode plots",
+            "html": "<h1>Bode plots</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "control-c2",
+        "title": "Feedback",
+        "lessons": [
+          {
+            "id": "control-c2-l0",
+            "title": "Closed-loop response",
+            "html": "<h1>Closed-loop response</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c2-l1",
+            "title": "PID control",
+            "html": "<h1>PID control</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c2-l2",
+            "title": "Steady-state error",
+            "html": "<h1>Steady-state error</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "control-c3",
+        "title": "Design",
+        "lessons": [
+          {
+            "id": "control-c3-l0",
+            "title": "Pole placement",
+            "html": "<h1>Pole placement</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c3-l1",
+            "title": "Compensation",
+            "html": "<h1>Compensation</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c3-l2",
+            "title": "Robust control",
+            "html": "<h1>Robust control</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "control-c4",
+        "title": "Discrete control",
+        "lessons": [
+          {
+            "id": "control-c4-l0",
+            "title": "Sampling",
+            "html": "<h1>Sampling</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c4-l1",
+            "title": "Discretization",
+            "html": "<h1>Discretization</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "control-c4-l2",
+            "title": "Digital controllers",
+            "html": "<h1>Digital controllers</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      }
+    ]
+  }
+}

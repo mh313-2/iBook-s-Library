@@ -1,0 +1,24 @@
+{
+  "format": "com.foliostudio.ibook.catalog",
+  "version": 1,
+  "books": [
+    {
+      "id": "dsp",
+      "title": "Digital Signal Processing",
+      "path": "books/dsp.ibook",
+      "gitBlobSHA": "58b90a13e6c384d1dece05211607aadc8106d78a"
+    },
+    {
+      "id": "control",
+      "title": "Control Systems",
+      "path": "books/control.ibook",
+      "gitBlobSHA": "0f5f24a6afa1bd3e5191255b488deb8ae1619411"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "path": "books/linear-algebra.ibook",
+      "gitBlobSHA": "6a0049e0cda43d0295a7e6cffa7a9b5b9993a30b"
+    }
+  ]
+}

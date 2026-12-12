@@ -1,0 +1,94 @@
+{
+  "format": "com.foliostudio.ibook.document",
+  "version": 1,
+  "book": {
+    "id": "dsp",
+    "title": "Digital Signal Processing",
+    "chapters": [
+      {
+        "id": "dsp-c0",
+        "title": "Transforms",
+        "lessons": [
+          {
+            "id": "s-to-z",
+            "title": "From the s-plane to the z-plane",
+            "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>From Laplace to Z — Interactive DSP Lesson</title>\n<style>\n:root{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--ink:#17243b;--muted:#53627a;--line:#dce4ef;--blue:#2563eb;--green:#15803d;--red:#b91c1c}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 16px 56px}header{padding:28px 0 12px}h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:8px 0 12px;letter-spacing:-.04em}h2{font-size:22px;line-height:1.3;margin:0 0 14px}p{margin:9px 0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue)}.muted{color:var(--muted)}section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,28px);margin:16px 0}.eq{font:clamp(18px,3.8vw,26px)/1.6 Georgia,serif;text-align:center;overflow-wrap:anywhere;padding:8px}.hero{background:#eaf1ff;border-radius:12px;color:#1645a6;padding:14px}.plots,.metrics,.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plot{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:8px}.plot h3{text-align:center;font-size:15px;margin:2px}svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif;fill:var(--muted)}.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}.control{background:#f6f8fc;padding:12px;border-radius:10px}.control label{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-weight:700}.control output{color:var(--blue);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);margin:14px 0 2px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.metric{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.metric small{display:block;color:var(--muted)}.metric strong{display:block;font-size:clamp(15px,2.8vw,20px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.readout{padding:12px 0 0;text-align:center}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:12px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}button{border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:white;color:var(--ink);font:inherit;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93b4ff;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;color:var(--blue)}footer{color:var(--muted);font-size:13px;text-align:center;margin-top:25px}@media(max-width:560px){main{padding-top:12px}.controls{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.plots{gap:6px}.plot{padding:2px}section{border-radius:12px}}\n</style>\n</head>\n<body>\n<main>\n<header><div class=\"eyebrow\">DIGITAL SIGNAL PROCESSING · LESSON 01</div><h1>From the s-plane to the z-plane</h1><p class=\"muted\">Understand the bridge between continuous-time and discrete-time transforms.</p></header>\n<section>\n<h2>1. The fundamental relationship</h2>\n<div class=\"eq hero\"><b>z = e<sup>sT</sup></b></div>\n<p>Here <i>T</i> is the sampling period in seconds. The bilateral Laplace transform uses the kernel e<sup>−st</sup>:</p>\n<div class=\"eq\">X(s) = ∫<sub>−∞</sub><sup>∞</sup> x(t)e<sup>−st</sup> dt</div>\n<p>At sampling instants t = nT, the kernel becomes:</p>\n<div class=\"eq\">e<sup>−snT</sup> = (e<sup>sT</sup>)<sup>−n</sup></div>\n<p>Compare it with the bilateral Z-transform:</p>\n<div class=\"eq\">X(z) = ∑<sub>n=−∞</sub><sup>∞</sup> x[n]z<sup>−n</sup></div>\n<p>Matching the kernels gives z = e<sup>sT</sup>. This maps complex variables, not arbitrary continuous-time transforms directly: in general, the Z-transform of sampled x(t) is not obtained simply by substituting s = log(z)/T into its original Laplace transform.</p>\n</section>\n<section>\n<h2>2. Magnitude and angle</h2>\n<div class=\"eq\">s = σ + jΩ</div><div class=\"eq\">z = e<sup>σT</sup>e<sup>jΩT</sup> = re<sup>jω</sup></div>\n<div class=\"eq hero\">r = e<sup>σT</sup> &nbsp; · &nbsp; ω = ΩT (mod 2π)</div>\n<p><b>σ</b> determines radial distance from the origin; <b>Ω</b> determines angular position. Ω is in radians/second; ω is in radians/sample.</p>\n</section>\n<section>\n<h2>3. Explore the mapping</h2><p class=\"muted\">Change any slider and watch the same point move in both complex planes. Use the presets to explore decay, oscillation and growth.</p>\n<div class=\"plots\">\n<div class=\"plot\"><h3>s-plane</h3><svg id=\"sPlot\" viewBox=\"0 0 320 300\" role=\"img\" aria-label=\"Complex s-plane\"></svg></div>\n<div class=\"plot\"><h3>z-plane</h3><svg id=\"zPlot\" viewBox=\"0 0 320 300\" role=\"img\" aria-label=\"Complex z-plane\"></svg></div>\n</div>\n<div class=\"legend\"><span><i class=\"dot\" style=\"background:#16a34a\"></i>Decay</span><span><i class=\"dot\" style=\"background:#2563eb\"></i>Constant amplitude / selected point</span><span><i class=\"dot\" style=\"background:#dc2626\"></i>Growth</span></div>\n<div class=\"controls\">\n<div class=\"control\"><label for=\"sigma\">σ <output id=\"sigmaOut\"></output></label><input type=\"range\" id=\"sigma\" min=\"-2\" max=\"1\" step=\"0.05\" value=\"-0.5\"></div>\n<div class=\"control\"><label for=\"omega\">Ω <output id=\"omegaOut\"></output></label><input type=\"range\" id=\"omega\" min=\"-12.57\" max=\"12.57\" step=\"0.01\" value=\"1\"></div>\n<div class=\"control\"><label for=\"T\">T (s) <output id=\"tOut\"></output></label><input type=\"range\" id=\"T\" min=\"0.1\" max=\"1\" step=\"0.05\" value=\"1\"></div>\n</div>\n<div class=\"buttons\"><button data-preset=\"-1,2,1\">Decay</button><button data-preset=\"0,2,1\">Oscillation</button><button data-preset=\"0.7,2,1\">Growth</button><button data-preset=\"-0.5,1,1\">Reset</button></div>\n<div class=\"metrics\"><div class=\"metric\"><small>Magnitude |z|</small><strong id=\"mag\"></strong></div><div class=\"metric\"><small>Angle (principal), rad</small><strong id=\"angle\"></strong></div><div class=\"metric\"><small>Unwrapped ΩT, rad</small><strong id=\"rawAngle\"></strong></div></div>\n<div class=\"readout\" aria-live=\"polite\"><div id=\"sValue\"></div><div class=\"eq\" id=\"zValue\"></div><b id=\"location\"></b></div>\n<p class=\"muted\">Try keeping σ and T fixed while varying Ω: the point rotates around a circle. Keep Ω and T fixed and change σ: it moves radially.</p>\n</section>\n<section><h2>4. What maps where?</h2><table><thead><tr><th>Laplace domain</th><th>Z-domain</th></tr></thead><tbody><tr><td>σ &lt; 0 (left half-plane)</td><td>|z| &lt; 1 (excluding 0)</td></tr><tr><td>σ = 0 (imaginary axis)</td><td>|z| = 1</td></tr><tr><td>σ &gt; 0 (right half-plane)</td><td>|z| &gt; 1</td></tr><tr><td>s = 0</td><td>z = 1</td></tr></tbody></table><p>Because the complex exponential is periodic, s and s + j2πk/T map to the same z for any integer k. The mapping is many-to-one, and z = 0 has no finite preimage.</p><p>For causal rational LTI systems, stable continuous-time poles lie in the left half-plane; stable discrete-time poles lie inside the unit circle. More generally, BIBO stability requires the ROC to include the imaginary axis or unit circle, respectively.</p></section>\n<section><h2>5. Your turn</h2><p>Without using the interactive plot initially, suppose:</p><div class=\"eq hero\">s = −2 + j4, &nbsp; T = 0.5 s</div><ol><li>Find the magnitude of z.</li><li>Find its angle in radians.</li><li>Write z in polar form.</li><li>Determine whether z lies inside or outside the unit circle.</li></ol><details><summary>Hint 1</summary>Separate the real and imaginary parts of s.</details><details><summary>Hint 2</summary>Multiply both parts by T, then apply r = e<sup>σT</sup> and ω = ΩT.</details><p class=\"muted\">Try it independently first. Then use the sliders to check your reasoning.</p></section>\n<footer>DSP · Laplace and Z transforms · Self-contained interactive lesson</footer>\n</main>\n<script>\nconst $=id=>document.getElementById(id);\nconst controls=['sigma','omega','T'].map($);\nconst fmt=(n,d=3)=>(Math.abs(n)<0.5*10**(-d)?0:n).toFixed(d);\nconst c=160, cy=150, half=125;\nfunction svg(id,body,label){$(id).innerHTML=body;$(id).setAttribute('aria-label',label)}\nfunction line(x1,y1,x2,y2,color='#8290a4',width=1,dash=''){return `<line x1=\"${x1}\" y1=\"${y1}\" x2=\"${x2}\" y2=\"${y2}\" stroke=\"${color}\" stroke-width=\"${width}\" ${dash?'stroke-dasharray=\"'+dash+'\"':''}/>`}\nfunction circle(x,y,r,fill,stroke='none',width=1){return `<circle cx=\"${x}\" cy=\"${y}\" r=\"${r}\" fill=\"${fill}\" stroke=\"${stroke}\" stroke-width=\"${width}\"/>`}\nfunction txt(x,y,t,anchor='start'){return `<text x=\"${x}\" y=\"${y}\" text-anchor=\"${anchor}\">${t}</text>`}\nfunction rect(x,y,w,h,fill){return `<rect x=\"${x}\" y=\"${y}\" width=\"${w}\" height=\"${h}\" fill=\"${fill}\"/>`}\nfunction drawS(s,o){const scaleX=half/2.2,scaleY=half/13.5,x=c+s*scaleX,y=cy-o*scaleY;let b=rect(c-half,cy-half,half,half*2,'#e8f5ec')+rect(c,cy-half,half,half*2,'#fdecec');for(const n of [-2,-1,1,2]){let px=c+n*scaleX;b+=line(px,cy-half,px,cy+half,'#d6e0e8')+txt(px,cy+14,n,'middle')}for(const n of [-12,-8,-4,4,8,12]){let py=cy-n*scaleY;b+=line(c-half,py,c+half,py,'#d6e0e8')+txt(c+5,py-3,n)}b+=line(c-half,cy,c+half,cy)+line(c,cy-half,c,cy+half,'#2563eb',1.8)+txt(288,cy-7,'σ')+txt(c+6,18,'jΩ')+line(c,cy,x,y,'#2563eb',1.6,'4 3')+circle(x,y,5.5,'#2563eb','#fff',1.8);svg('sPlot',b,`s-plane: real part ${fmt(s)}, imaginary part ${fmt(o)}`)}\nfunction drawZ(r,a){const scale=half/2.85,x=c+scale*r*Math.cos(a),y=cy-scale*r*Math.sin(a);let b=rect(c-half,cy-half,2*half,2*half,'#fdecec')+circle(c,cy,scale,'#e8f5ec');for(const n of [-2,-1,1,2]){let px=c+n*scale,py=cy-n*scale;b+=line(px,cy-half,px,cy+half,'#d6e0e8')+line(c-half,py,c+half,py,'#d6e0e8')+txt(px,cy+14,n,'middle')+txt(c+5,py-3,n)}b+=line(c-half,cy,c+half,cy)+line(c,cy-half,c,cy+half)+circle(c,cy,scale,'none','#2563eb',1.8)+txt(288,cy-7,'Re')+txt(c+6,18,'Im')+line(c,cy,x,y,'#2563eb',2)+circle(x,y,5.5,'#2563eb','#fff',1.8);svg('zPlot',b,`z-plane: magnitude ${fmt(r)}, angle ${fmt(a)} radians`)}\nfunction update(){const [s,o,t]=controls.map(el=>Number(el.value));const r=Math.exp(s*t),raw=o*t,a=Math.atan2(Math.sin(raw),Math.cos(raw));const re=r*Math.cos(raw),im=r*Math.sin(raw);$('sigmaOut').textContent=fmt(s,2);$('omegaOut').textContent=fmt(o,2);$('tOut').textContent=fmt(t,2);$('mag').textContent=fmt(r);$('angle').textContent=fmt(a);$('rawAngle').textContent=fmt(raw);$('sValue').textContent=`s = ${fmt(s,2)} ${o<0?'−':'+'} j${fmt(Math.abs(o),2)}`;$('zValue').textContent=`z = ${fmt(re)} ${im<-0.0005?'−':'+'} j${fmt(Math.abs(im))}`;$('location').textContent=s<0?'Inside the unit circle · decay':s>0?'Outside the unit circle · growth':'On the unit circle · constant amplitude';$('location').style.color=s<0?'#15803d':s>0?'#b91c1c':'#2563eb';drawS(s,o);drawZ(r,a)}\ncontrols.forEach(el=>el.addEventListener('input',update));document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{b.dataset.preset.split(',').forEach((v,i)=>controls[i].value=v);update()}));update();\n</script>\n</body>\n</html>\n"
+          },
+          {
+            "id": "dsp-c0-l1",
+            "title": "Z-transform",
+            "html": "<h1>Z-transform</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c0-l2",
+            "title": "Region of convergence",
+            "html": "<h1>Region of convergence</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "dsp-c1",
+        "title": "Sampling",
+        "lessons": [
+          {
+            "id": "dsp-c1-l0",
+            "title": "Sampling theorem",
+            "html": "<h1>Sampling theorem</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c1-l1",
+            "title": "Aliasing",
+            "html": "<h1>Aliasing</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c1-l2",
+            "title": "Reconstruction",
+            "html": "<h1>Reconstruction</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "dsp-c2",
+        "title": "Digital filters",
+        "lessons": [
+          {
+            "id": "dsp-c2-l0",
+            "title": "FIR filters",
+            "html": "<h1>FIR filters</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c2-l1",
+            "title": "IIR filters",
+            "html": "<h1>IIR filters</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c2-l2",
+            "title": "Frequency response",
+            "html": "<h1>Frequency response</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      },
+      {
+        "id": "dsp-c3",
+        "title": "Fourier analysis",
+        "lessons": [
+          {
+            "id": "dsp-c3-l0",
+            "title": "DTFT",
+            "html": "<h1>DTFT</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c3-l1",
+            "title": "DFT",
+            "html": "<h1>DFT</h1><p>Demonstration placeholder.</p>"
+          },
+          {
+            "id": "dsp-c3-l2",
+            "title": "FFT",
+            "html": "<h1>FFT</h1><p>Demonstration placeholder.</p>"
+          }
+        ]
+      }
+    ]
+  }
+}

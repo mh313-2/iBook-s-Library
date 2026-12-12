@@ -1,0 +1,20 @@
+name: Verify iBook catalog
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify document catalog and compatibility snapshot
+        run: |
+          python3 catalog.py check
+          python3 validate_library.py library.json
