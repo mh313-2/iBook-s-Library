@@ -6,6 +6,8 @@ Public source of truth for iBook learning content.
 - `manifest.json`: ordered catalog of document paths, titles and Git blob hashes.
 - `library.json`: generated schema-1 compatibility snapshot. Current clients continue reading this unchanged interface.
 
+**Agent entry point:** read [AGENTS.md](AGENTS.md) before reading or writing library content. It defines mandatory lesson HTML, meaningful summary covers for every new or materially revised lesson, graph priority, future hierarchy principles, and the existing safe editing workflow.
+
 Edit individual documents according to AGENTS.md, then run:
 
 ```sh
