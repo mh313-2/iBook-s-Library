@@ -201,6 +201,23 @@
           ]
         }
       ]
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "chapters": [
+        {
+          "id": "linear-algebra-vectors",
+          "title": "Vectors",
+          "lessons": [
+            {
+              "id": "linear-algebra-vectors-intro",
+              "title": "Introduction to Vectors",
+              "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Introduction to Vectors</title></head><body style=\"font-family:system-ui;padding:20px\"><h1>Introduction to Vectors</h1><p>A vector has magnitude and direction. In two dimensions, a vector can be represented by its components (x, y).</p><p>This demonstration lesson verifies iBook library synchronization.</p></body></html>"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
