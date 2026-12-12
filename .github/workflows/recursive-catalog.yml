@@ -1,0 +1,30 @@
+name: Verify recursive catalog
+on:
+  push:
+    paths:
+      - 'books/**'
+      - 'manifest*.json'
+      - 'library.json'
+      - 'catalog.py'
+      - 'validate*.py'
+      - 'test_recursive_catalog.py'
+      - '.github/workflows/recursive-catalog.yml'
+  pull_request:
+    paths:
+      - 'books/**'
+      - 'manifest*.json'
+      - 'library.json'
+      - 'catalog.py'
+      - 'validate*.py'
+      - 'test_recursive_catalog.py'
+      - '.github/workflows/recursive-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test_recursive_catalog.py
+      - run: python3 catalog.py check
+      - run: python3 validate_library.py library.json
